@@ -16,6 +16,8 @@
   header.hero h1{margin:0 0 6px;font-size:2.4rem;letter-spacing:-.02em}
   header.hero .role{font-size:1.2rem;color:#c7d2fe;margin:0 0 18px}
   header.hero p{max-width:640px;margin:0 0 24px;color:#e5e7eb}
+  .hero-in{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .hero-in img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #c7d2fe;flex:none}
   .btns a{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:8px;font-weight:600}
   .btn1{background:#fff;color:var(--navy)}
   .btn2{border:1px solid #93a3d4;color:#fff}
@@ -38,13 +40,16 @@
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-in">
+    <img src="photo.jpg" alt="Photo of Shangeeth Vanniyasingam" onerror="this.style.display='none'">
+    <div>
     <h1>Shangeeth Vanniyasingam</h1>
     <p class="role">Aspiring Data Engineer &middot; Kingston upon Thames, UK</p>
     <p>Final-year BSc Computing Science student at Coventry University London (graduating February 2027). I build tested, orchestrated data pipelines and I write honestly about what worked and what didn't.</p>
     <div class="btns">
       <a class="btn1" href="https://github.com/shxngeeth" target="_blank" rel="noopener">GitHub</a>
       <a class="btn2" href="https://www.linkedin.com/in/shangeeth-vanniyasingam-773029284/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
     </div>
   </div>
 </header>
