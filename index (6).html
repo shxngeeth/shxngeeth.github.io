@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shangeeth Vanniyasingam | Data Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Shangeeth Vanniyasingam, final-year BSc Computing Science student. Data pipelines with dbt, Airflow, Databricks and SQL Server, plus Python projects, explained in detail.">
+<style>
+  :root{--navy:#14213d;--accent:#2563eb;--bg:#f7f8fa;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--soft:#eef2ff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Calibri,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(20,33,61,.97);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  nav a{color:#dbe4ff;font-size:.9rem;font-weight:600}
+  header.hero{background:var(--navy);color:#fff;padding:56px 0 52px}
+  .hero-in{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+  .hero-in img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #c7d2fe;flex:none}
+  header.hero h1{margin:0 0 6px;font-size:2.5rem;letter-spacing:-.02em;line-height:1.15}
+  header.hero .role{font-size:1.2rem;color:#c7d2fe;margin:0 0 16px}
+  header.hero p{max-width:620px;margin:0 0 22px;color:#e5e7eb}
+  .btns a{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:8px;font-weight:600}
+  .btn1{background:#fff;color:var(--navy)}
+  .btn2{border:1px solid #93a3d4;color:#fff}
+  section{padding:46px 0 6px}
+  h2{font-size:1.5rem;color:var(--navy);margin:0 0 18px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{margin:0 0 6px;font-size:1.2rem;color:var(--navy)}
+  h4{margin:18px 0 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:22px}
+  .card p{margin:0 0 10px}
+  .card ul{margin:0 0 10px;padding-left:22px}
+  .card li{margin-bottom:4px}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .tags span{display:inline-block;background:var(--soft);color:#3730a3;border-radius:999px;padding:2px 11px;font-size:.78rem;margin:0 6px 6px 0}
+  .links a{display:inline-block;margin:6px 14px 0 0;font-weight:600;font-size:.93rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stats div{background:var(--soft);border-radius:10px;padding:12px;text-align:center}
+  .stats b{display:block;font-size:1.35rem;color:var(--navy)}
+  .stats small{color:var(--muted)}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:8px 0 12px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  p code,li code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:.88em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+  .flow span{background:var(--navy);color:#fff;border-radius:8px;padding:6px 12px;font-size:.85rem}
+  .flow i{color:var(--muted);font-style:normal}
+  .honest{border-left:4px solid #f59e0b;background:#fffbeb;border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0}
+  .honest b{color:#92400e}
+  details{margin:8px 0}
+  details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0 12px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy)}
+  .skills div{margin-bottom:10px}
+  .skills b{display:inline-block;min-width:170px;color:var(--navy)}
+  .learning{color:var(--muted)}
+  footer{margin-top:40px;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  @media(max-width:600px){header.hero h1{font-size:1.9rem}.skills b{display:block}.hero-in{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top">Home</a><a href="#featured">Retail platform</a><a href="#warehouse">SQL warehouse</a><a href="#pizza">Pizza database</a><a href="#churn">Azure platform</a><a href="#recommender">Recommender</a><a href="#phishing">Phishing game</a><a href="#python">Python basics</a><a href="#skills">Skills</a><a href="#about">About</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <img src="photo.jpg" alt="Photo of Shangeeth Vanniyasingam" onerror="this.style.display='none'">
+    <div>
+      <h1>Shangeeth Vanniyasingam</h1>
+      <p class="role">Aspiring Data Engineer &middot; Kingston upon Thames, UK</p>
+      <p>Final-year BSc Computing Science student at Coventry University London (graduating February 2027). I build tested, orchestrated data pipelines, and I write honestly about what worked, what didn't and what I would do next.</p>
+      <div class="btns">
+        <a class="btn1" href="https://github.com/shxngeeth" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn2" href="https://www.linkedin.com/in/shangeeth-vanniyasingam-773029284/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="intro">
+  <h2>How to read this portfolio</h2>
+  <div class="card">
+    <p>Every project below follows the same pattern: <b>the problem</b>, <b>what I built</b>, <b>how it works</b>, <b>decisions I made</b>, <b>limitations</b> and <b>what I learned</b>. Projects are ordered by how closely they relate to data engineering, with the strongest first. The small Python programs at the end show my fundamentals.</p>
+    <p>I state limits openly, because real pipelines have them. If something is not validated or not finished, it says so.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURED ============ -->
+<section id="featured">
+  <h2>1. Retail Data Platform: Databricks, dbt and Airflow</h2>
+  <div class="card">
+    <div class="meta">Final-year project &middot; Python, SQL, dbt, Airflow, Docker, Databricks &middot; <a href="https://github.com/shxngeeth/Airflow_dbt_project" target="_blank" rel="noopener">View code on GitHub</a></div>
+
+    <h4>The problem</h4>
+    <p>Retail data usually starts in an operational database that is built to record transactions, not to answer questions. Analysts need clean, trusted tables with a stable structure, and they need to know when something upstream has broken. I wanted to build the full path from a source database to analytics-ready tables, with automated checks that stop bad data from reaching reports.</p>
+
+    <h4>What I built</h4>
+    <div class="flow"><span>PostgreSQL (Neon)</span><i>&rarr;</i><span>Databricks bronze</span><i>&rarr;</i><span>silver</span><i>&rarr;</i><span>dbt models + tests</span><i>&rarr;</i><span>gold star schema</span><i>&larr;</i><span>Airflow in Docker</span></div>
+    <ul>
+      <li><b>Source:</b> a retail dataset held in a PostgreSQL database hosted on Neon.</li>
+      <li><b>Bronze:</b> raw data landed in Databricks with no transformation, so there is always an untouched copy to go back to.</li>
+      <li><b>Silver:</b> cleaned and standardised tables built with dbt.</li>
+      <li><b>Gold:</b> a star schema (fact and dimension tables) shaped for reporting.</li>
+      <li><b>Orchestration:</b> Apache Airflow running in Docker, with one DAG of 10 tasks that runs the stages in order.</li>
+    </ul>
+
+    <div class="stats">
+      <div><b>3</b><small>medallion layers</small></div>
+      <div><b>10</b><small>tasks in the Airflow DAG</small></div>
+      <div><b>4</b><small>kinds of data test</small></div>
+      <div><b>3</b><small>frameworks mapped: NIST CSF 2.0, OWASP, UK GDPR</small></div>
+    </div>
+
+    <h4>How it works</h4>
+    <ul>
+      <li><b>Incremental models.</b> dbt incremental models use a watermark column, so each run processes only rows that are new or changed since the last run, not the full table. This keeps runs fast as data grows.</li>
+      <li><b>Slowly changing dimensions.</b> dbt snapshots track Type 2 history on dimensions, so when a customer or product attribute changes, the old value is kept with valid-from and valid-to dates instead of being overwritten.</li>
+      <li><b>Star schema.</b> Gold tables separate facts (events with numbers, such as order lines) from dimensions (descriptions, such as customers and products). Analysts can join them with simple, predictable queries.</li>
+      <li><b>Tests as gates.</b> I wrote not-null and unique tests on keys, source freshness checks, and row-count reconciliation between layers. The Airflow DAG runs the tests before building gold, so <b>a failing test stops the gold layer from being built</b>. Bad data does not silently reach a dashboard.</li>
+      <li><b>Containerised orchestration.</b> Airflow runs in Docker, so anyone can start the same environment with one command instead of installing everything by hand.</li>
+    </ul>
+
+    <h4>Decisions I made</h4>
+    <ul>
+      <li>I chose <b>watermark-based incremental loading</b> over full refreshes, because reloading everything does not scale and is wasteful.</li>
+      <li>I chose to make tests <b>block</b> the pipeline, not just warn, because a warning nobody reads is not protection.</li>
+      <li>I moved the Databricks connection details out of the code and into <b>environment variables</b> (see the security note below).</li>
+      <li>I mapped the project to <b>NIST CSF 2.0, OWASP and UK GDPR</b> to think about security and data protection as part of the design, not afterwards.</li>
+    </ul>
+
+    <h4>Security lesson</h4>
+    <p>While working on this project I hard-coded a Databricks access token in a file. <b>GitHub push protection blocked the push</b> before it reached the repository. I then moved the token to an environment variable and revoked the exposed token so it could not be used. I now treat secrets as something that must never be written into source files, and I check for them before every push.</p>
+
+    <h4>Debugging story</h4>
+    <p>My first <code>dbt run --full-refresh</code> failed with a <code>BAD_REQUEST: Cannot create the resource</code> error. The cause was simple: I had not logged in and the Databricks SQL warehouse was stopped. Reading the log carefully and checking the connection in <code>profiles.yml</code> (host, HTTP path, token, catalog and schema) found it. I also fixed a model configuration problem where one folder's settings were wrongly nested under another in <code>dbt_project.yml</code>, and I fixed a join that would have multiplied rows because an employee table was brought in without being joined properly.</p>
+
+    <div class="honest"><b>Limitations, stated honestly:</b>
+      <ul>
+        <li>The AWS S3 role in the project is <b>not validated end to end</b>.</li>
+        <li>My gold model still contains personal columns. Removing customer names, emails and phone numbers and salary from gold is a planned change, and I have not claimed it is done.</li>
+        <li>The project uses sample retail data, not live production traffic.</li>
+      </ul>
+    </div>
+
+    <h4>What I learned</h4>
+    <p>The hard part of data engineering is not moving data, it is <b>knowing whether to trust it</b>. Tests, freshness checks and reconciliation are what turn a script into a pipeline. I also learned to read logs line by line and to treat credentials with care from the first commit.</p>
+
+    <div class="tags"><span>dbt</span><span>Apache Airflow</span><span>Docker</span><span>Databricks</span><span>PySpark</span><span>Delta Lake</span><span>PostgreSQL</span><span>Star schema</span><span>SCD Type 2</span><span>Data quality</span></div>
+    <div class="links"><a href="https://github.com/shxngeeth/Airflow_dbt_project" target="_blank" rel="noopener">Source code &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ WAREHOUSE ============ -->
+<section id="warehouse">
+  <h2>2. SQL Server Data Warehouse (Medallion Architecture)</h2>
+  <div class="card">
+    <div class="meta">T-SQL &middot; SQL Server 2025 Express &middot; SSMS &middot; MIT licence &middot; <a href="https://github.com/shxngeeth/SQL-DataWarehouse-Project" target="_blank" rel="noopener">View code on GitHub</a></div>
+
+    <h4>The problem</h4>
+    <p>Company data often sits in separate systems that disagree with each other. In this project the sources are a CRM and an ERP, delivered as CSV files, with duplicate customers, missing keys, inconsistent codes and conflicting values. The goal was to turn that mess into a clean, analytics-ready model.</p>
+
+    <h4>What I built</h4>
+    <div class="flow"><span>CRM + ERP CSV files</span><i>&rarr;</i><span>Bronze: raw</span><i>&rarr;</i><span>Silver: cleaned</span><i>&rarr;</i><span>Gold: star schema views</span></div>
+    <ul>
+      <li><b>Bronze:</b> raw files loaded as they are with <code>BULK INSERT</code>. No changes, so the original is always available.</li>
+      <li><b>Silver:</b> cleaned, standardised and validated data with deduplication, null handling, type casting and business rules.</li>
+      <li><b>Gold:</b> business-ready views forming a star schema: <code>dim_customers</code>, <code>dim_products</code> and <code>fact_sales</code>.</li>
+    </ul>
+
+    <h4>Data quality work in detail</h4>
+    <table>
+      <tr><th>Problem in the source</th><th>What I did</th></tr>
+      <tr><td>Duplicate customer records</td><td>Used <code>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)</code> to keep only the most recent record for each customer.</td></tr>
+      <tr><td>Missing key values</td><td>Filtered out rows where a critical key such as <code>cst_id</code> was null before they reached silver.</td></tr>
+      <tr><td>Inconsistent codes</td><td>Mapped <code>S</code>, <code>M</code>, <code>F</code> to Single, Married and Female, and unified country values such as <code>US</code> and <code>USA</code> to United States.</td></tr>
+      <tr><td>Gender conflicting between CRM and ERP</td><td>Applied a rule of "CRM is the master, fall back to ERP" using <code>CASE</code> and <code>COALESCE</code>.</td></tr>
+      <tr><td>Category embedded in a composite product key</td><td>Extracted <code>cat_id</code> with <code>SUBSTRING</code> and <code>REPLACE</code>.</td></tr>
+      <tr><td>Possible orphaned rows in facts</td><td>Checked that every fact row joins to its dimensions, so no foreign key is orphaned.</td></tr>
+    </table>
+
+    <h4>Example query on the gold layer</h4>
+<pre><code>SELECT
+    c.country,
+    p.category,
+    SUM(f.sales_amount) AS total_sales
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_customers c ON f.customer_key = c.customer_key
+LEFT JOIN gold.dim_products  p ON f.product_key  = p.product_key
+GROUP BY c.country, p.category
+ORDER BY total_sales DESC;</code></pre>
+
+    <h4>Debugging story</h4>
+    <p>I set up SQL Server myself and wrote the scripts by hand. Along the way I fixed duplicate inserts, schema mismatches, data type errors and messy source data. Working through those errors taught me why each validation step exists.</p>
+
+    <h4>What I would do next</h4>
+    <ul>
+      <li>Automate the pipeline with an orchestration tool such as Azure Data Factory.</li>
+      <li>Move to a cloud-hosted SQL instance such as Azure SQL.</li>
+      <li>Build a Power BI dashboard on top of the gold views.</li>
+    </ul>
+
+    <div class="tags"><span>T-SQL</span><span>SQL Server</span><span>ETL</span><span>Medallion architecture</span><span>Window functions</span><span>Star schema</span><span>Data quality</span></div>
+    <div class="links"><a href="https://github.com/shxngeeth/SQL-DataWarehouse-Project" target="_blank" rel="noopener">Source code &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ PIZZA ============ -->
+<section id="pizza">
+  <h2>3. Relational Database for a Pizza Restaurant</h2>
+  <div class="card">
+    <div class="meta">MySQL &middot; MySQL Workbench &middot; <a href="https://github.com/shxngeeth/pizza_project" target="_blank" rel="noopener">View code on GitHub</a></div>
+
+    <h4>The problem</h4>
+    <p>A restaurant needs to know what each order costs to make and what its staff cost per shift. That means connecting orders, customers, recipes, ingredients, inventory and staff rotas in one consistent model.</p>
+
+    <h4>What I built</h4>
+    <ul>
+      <li>A <b>normalised relational schema of 10 tables</b> with primary and foreign key relationships covering orders, customers, addresses, items, recipes, ingredients, inventory, staff, rotas and shifts.</li>
+      <li>The database itself, built with DDL: <code>CREATE TABLE</code>, and <code>ALTER TABLE</code> to add constraints.</li>
+      <li>Custom SQL queries that use JOINs, subqueries, aggregation and calculated fields.</li>
+    </ul>
+
+    <h4>Business questions I answered with SQL</h4>
+    <table>
+      <tr><th>Question</th><th>Technique</th></tr>
+      <tr><td>What is the delivery cost and address breakdown per order?</td><td>Multi-table JOIN</td></tr>
+      <tr><td>What is the ingredient cost per item sold?</td><td>Subquery and cost calculation</td></tr>
+      <tr><td>What is the labour cost per staff shift?</td><td>Time calculations and JOIN</td></tr>
+      <tr><td>How much of each ingredient remains after orders?</td><td>Aggregation, subquery and LEFT JOINs</td></tr>
+    </table>
+
+    <h4>Key query: remaining stock by ingredient</h4>
+    <p>This query adds up the weight of each ingredient used in orders, then subtracts it from the weight held in inventory.</p>
+<pre><code>SELECT
+  s2.ing_name,
+  s2.ordered_weight,
+  ing.ing_weight * inv.quantity AS total_inv_weight,
+  (ing.ing_weight * inv.quantity) - s2.ordered_weight AS remaining_weight
+FROM (
+  SELECT ing_id, ing_name, SUM(ordered_weight) AS ordered_weight
+  FROM stock1
+  GROUP BY ing_name, ing_id
+) s2
+LEFT JOIN inventory  inv ON inv.item_id = s2.ing_id
+LEFT JOIN ingredient ing ON ing.ing_id  = s2.ing_id;</code></pre>
+
+    <h4>What I learned</h4>
+    <ul>
+      <li>Relational design and normalisation: why splitting data into related tables avoids repeating it.</li>
+      <li>Debugging real SQL errors: encoding problems, foreign key constraint failures and syntax errors.</li>
+      <li>Writing multi-table JOINs and subqueries to answer business questions.</li>
+    </ul>
+
+    <div class="honest"><b>Credit:</b> this project is based on a tutorial by Learn BI Online (Adam Finer). I followed the idea and then wrote and debugged the queries myself.</div>
+
+    <div class="tags"><span>MySQL</span><span>Database design</span><span>Normalisation</span><span>JOINs</span><span>Subqueries</span><span>Aggregation</span></div>
+    <div class="links"><a href="https://github.com/shxngeeth/pizza_project" target="_blank" rel="noopener">Source code &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ CHURN ============ -->
+<section id="churn">
+  <h2>4. Spotify-style Subscription Analytics: an end-to-end Azure data platform</h2>
+  <div class="card">
+    <div class="meta">Azure Data Factory &middot; ADLS Gen2 &middot; Databricks &middot; PySpark &middot; Delta Lake &middot; Unity Catalog &middot; scikit-learn &middot; <a href="https://github.com/shxngeeth/spotify-churn-analytics" target="_blank" rel="noopener">View code on GitHub</a></div>
+
+    <div class="honest"><b>Note:</b> the business is hypothetical and all the data is synthetic. No real customer data was used.</div>
+
+    <h4>The problem</h4>
+    <p>A subscription business loses revenue when customers leave and wastes budget when marketing targets the wrong markets. The questions: <b>can customer behaviour predict who is likely to churn?</b> <b>Which plans and markets deserve marketing focus?</b> And <b>can one governed data platform serve both questions reliably?</b></p>
+
+    <h4>Architecture</h4>
+    <div class="flow"><span>Azure SQL Database</span><i>&rarr;</i><span>Data Factory (incremental)</span><i>&rarr;</i><span>Bronze (ADLS Gen2)</span><i>&rarr;</i><span>Silver (Databricks)</span><i>&rarr;</i><span>Gold star schema</span><i>&rarr;</i><span>Churn model + charts</span></div>
+    <table>
+      <tr><th>Layer</th><th>What happens</th><th>Tools</th></tr>
+      <tr><td>Source</td><td>Operational tables: users, tracks, artists, dates, streams</td><td>Azure SQL Database</td></tr>
+      <tr><td>Ingestion</td><td>Parameterised, incremental copy driven by a watermark file</td><td>Azure Data Factory (Lookup, ForEach, Copy)</td></tr>
+      <tr><td>Bronze</td><td>Raw files, unchanged</td><td>ADLS Gen2</td></tr>
+      <tr><td>Silver</td><td>Cleaned, typed and deduplicated, with streaming-style ingestion using Autoloader</td><td>Databricks, PySpark, Delta Lake</td></tr>
+      <tr><td>Gold</td><td>Star schema built from metadata-driven SQL</td><td>Jinja2, Delta Lake, Unity Catalog</td></tr>
+      <tr><td>Analytics</td><td>Churn model and executive charts</td><td>scikit-learn, matplotlib</td></tr>
+    </table>
+
+    <h4>Key engineering ideas</h4>
+    <ul>
+      <li><b>Incremental loading.</b> Data Factory reads the last watermark from <code>cdc.json</code>, copies only newer rows, then updates the watermark. A second file, <code>empty.json</code>, holds <code>{}</code> as the starting state for the first full load.</li>
+      <li><b>Metadata-driven gold layer.</b> Jinja templates generate the gold SQL from a configuration list, so adding a table means adding configuration, not rewriting code.</li>
+      <li><b>SCD Type 2 on the user dimension.</b> A Delta <code>MERGE</code> closes the old row by setting an end date when a user's plan or country changes, then inserts a new current row. History is preserved for point-in-time analysis.</li>
+      <li><b>Governance.</b> Unity Catalog with external locations, backed by an access connector.</li>
+      <li><b>Reusable transformations.</b> Shared PySpark logic lives in a reusable class.</li>
+    </ul>
+
+    <h4>The churn analysis</h4>
+    <ul>
+      <li><b>Definition:</b> a user counts as churned if they have no streams after a cutoff date, set at 70% of the stream history.</li>
+      <li><b>No leakage:</b> features come only from data before the cutoff. They are tenure, plan, country, total streams, total and average listening time, distinct tracks and days since the last stream.</li>
+      <li><b>Model:</b> logistic regression with balanced class weights, scaling and one-hot encoding, evaluated on a held-out test set and with 5-fold cross-validation.</li>
+    </ul>
+    <div class="stats">
+      <div><b>53.8%</b><small>majority-class baseline</small></div>
+      <div><b>0.45</b><small>test ROC AUC</small></div>
+      <div><b>0.49 &plusmn; 0.06</b><small>5-fold CV AUC</small></div>
+      <div><b>46.2%</b><small>accuracy</small></div>
+    </div>
+
+    <div class="honest"><b>An honest result.</b> An AUC near 0.5 means the model is <b>no better than chance</b>. On this synthetic data, behaviour does not predict who leaves, so the model's accuracy (46.2%) is even below the 53.8% majority-class baseline. My recommendation is to collect real cancellation data before investing in retention offers. I report this plainly instead of tuning until a number looks good.</div>
+
+    <h4>Business insights from the charts</h4>
+    <ul>
+      <li>Churn rate by plan is similar across plans, from 52.8% to 55.7%, with Family the highest.</li>
+      <li>A few markets lead on listening time. I still need to confirm the units against the source data.</li>
+      <li>K-means segmentation into 4 clusters groups users by engagement, which could support targeted campaigns.</li>
+    </ul>
+
+    <h4>Responsible data use</h4>
+    <p>Designed with UK GDPR principles in mind: data minimisation, pseudonymised names, role-based access, no sensitive attributes in the model and human review before any customer-facing action.</p>
+
+    <div class="honest"><b>Limitations:</b>
+      <ul>
+        <li>The data is synthetic and the sample is small, so results are illustrative only.</li>
+        <li>Churn is inferred from inactivity, not from real cancellations.</li>
+        <li>Delta Live Tables were not used because of workspace storage credential limits. The pipeline uses notebooks and batch-style Autoloader.</li>
+        <li>CI/CD is partial. A Databricks Asset Bundle config is the deployment starting point, and automated GitHub-to-Databricks deployment is a next step.</li>
+      </ul>
+    </div>
+
+    <h4>What I would do next</h4>
+    <p>Use real cancellation data, add real-time scoring with streaming, and track whether retention offers actually reduce churn.</p>
+
+    <div class="tags"><span>Azure Data Factory</span><span>ADLS Gen2</span><span>Databricks</span><span>PySpark</span><span>Delta Lake</span><span>Unity Catalog</span><span>Autoloader</span><span>SCD Type 2</span><span>Jinja2</span><span>scikit-learn</span><span>Medallion architecture</span></div>
+    <div class="links"><a href="https://github.com/shxngeeth/spotify-churn-analytics" target="_blank" rel="noopener">Source code &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDER ============ -->
+<section id="recommender">
+  <h2>5. Bookstore Recommendation Engine</h2>
+  <div class="card">
+    <div class="meta">Python (OOP) &middot; Tkinter GUI &middot; JSON export &middot; <a href="https://github.com/shxngeeth/bookstore-recommendation-engine" target="_blank" rel="noopener">View code on GitHub</a></div>
+
+    <h4>The problem</h4>
+    <p>A bookstore wants to suggest books a customer might like. With only purchase history to go on, a sensible approach is: find the customer who buys most like you, and recommend what they bought that you have not.</p>
+
+    <h4>How it works</h4>
+    <ol>
+      <li>Each user's purchases are stored as a <b>set</b> of book IDs. Sets make membership checks fast on average and give direct intersection and union operations.</li>
+      <li>The <b>Jaccard similarity</b> between two users is the size of the overlap divided by the size of the combined collection: |A &cap; B| / |A &cup; B|. It runs from 0 (nothing in common) to 1 (identical).</li>
+      <li>The engine compares the chosen user with every other user and picks the <b>most similar neighbour</b>.</li>
+      <li>The recommendations are the <b>set difference</b>: the neighbour's books minus the books the user already owns.</li>
+    </ol>
+<pre><code>def similarity(self, user_a, user_b):
+    a = user_a.purchased_books
+    b = user_b.purchased_books
+    return len(a &amp; b) / len(a | b)      # Jaccard similarity
+
+def recommend(self, target_user):
+    neighbor, score = self.find_best_neighbor(target_user)
+    recommended = neighbor.purchased_books - target_user.purchased_books
+    return (neighbor.name, score), recommended</code></pre>
+
+    <h4>Design</h4>
+    <ul>
+      <li><b>Object-oriented:</b> a <code>Book</code> class, a <code>User</code> class, a <code>RecommendationEngine</code> class for the algorithm, and a <code>RecommendationApp</code> class for the Tkinter interface, so logic and display are separate.</li>
+      <li><b>Complexity:</b> each similarity is linear in the number of books (M), and the neighbour search loops over all N users, so finding a neighbour costs roughly O(N &times; M).</li>
+      <li><b>Test data:</b> 8 books and 6 users, built so the results are easy to check by hand. For example, David was created to be highly similar to Bob, and Eve forms a separate cluster of her own.</li>
+      <li><b>GUI:</b> pick a user from a drop-down, press <i>Generate Recommendations</i>, and see their purchase history, their most similar user, the Jaccard score to four decimal places and the recommended titles.</li>
+      <li><b>Data export:</b> the books and users can be saved to a JSON file.</li>
+    </ul>
+
+    <div class="honest"><b>Limitations:</b>
+      <ul>
+        <li>It uses only <b>one</b> neighbour. Using the top several neighbours would give more stable suggestions.</li>
+        <li>The dataset is tiny and hand-made, so this is a demonstration of the method, not a tuned recommender.</li>
+        <li>Jaccard ignores ratings and quantities, and a user with no purchases and a neighbour with none would cause a division by zero that I would guard against in a production version.</li>
+      </ul>
+    </div>
+
+    <div class="tags"><span>Python</span><span>OOP</span><span>Sets</span><span>Jaccard similarity</span><span>Tkinter</span><span>JSON</span><span>Algorithm complexity</span></div>
+    <div class="links"><a href="https://github.com/shxngeeth/bookstore-recommendation-engine" target="_blank" rel="noopener">Source code &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ PHISHING ============ -->
+<section id="phishing">
+  <h2>6. Phishing Challenge: an interactive security awareness game</h2>
+  <div class="card">
+    <div class="meta">HTML &middot; CSS &middot; JavaScript &middot; Tailwind CSS &middot; <a href="https://shxngeeth.github.io/Final-Phishing-Challenge/" target="_blank" rel="noopener">Play the game</a></div>
+
+    <h4>The idea</h4>
+    <p>Most people learn about phishing from slides. I wanted something they could <b>practise</b>. The player is shown a message and must drag it into either <i>Legitimate</i> or <i>Phishing</i>, then gets an immediate explanation of the red flags.</p>
+
+    <h4>How it plays</h4>
+    <div class="stats">
+      <div><b>3</b><small>difficulty levels</small></div>
+      <div><b>11</b><small>scenarios</small></div>
+      <div><b>30 s</b><small>timer per round</small></div>
+      <div><b>3</b><small>hints per level</small></div>
+    </div>
+    <ul>
+      <li><b>Beginner:</b> obvious scams such as fake bank alerts and lottery wins, mixed with a genuine receipt.</li>
+      <li><b>Intermediate:</b> look-alike domains, a business email compromise invoice request, a fake delivery text, and a real internal meeting reminder.</li>
+      <li><b>Expert:</b> a voice-message transcript claiming to be from a tax authority, CEO-fraud wire transfer request, a bank text with a fake link, and a real IT security notice. Not every message is a scam, so players must also learn to recognise genuine ones.</li>
+      <li><b>Scoring:</b> 10 points for a correct answer, plus a growing <b>streak bonus</b> for consecutive correct answers. A wrong answer or a timeout resets the streak.</li>
+      <li><b>Hints:</b> highlight suspicious words and name one of the red flags.</li>
+      <li><b>Feedback:</b> after each answer, a pop-up explains why the message was safe or a threat and lists the red flags from a library of 10 common warning signs, such as urgent pressure, requests for sensitive data, mismatched sender domains and generic greetings.</li>
+      <li><b>End screen:</b> final score, accuracy and best streak, with a message matched to the accuracy.</li>
+    </ul>
+
+    <h4>How it is built</h4>
+    <ul>
+      <li>One self-contained web page with no backend. The scenarios are stored as JavaScript objects with the message text, the correct answer, the explanation and the indices of the red flags that apply.</li>
+      <li>The page is a small <b>state machine</b>: home, level select, game and end screens, with a function for each transition.</li>
+      <li>Drag and drop uses the browser's native drag events, and clicking a drop zone also works, so it is usable on touch screens.</li>
+      <li>A <code>setInterval</code> timer drives the countdown bar, which turns red in the last five seconds.</li>
+    </ul>
+
+    <div class="honest"><b>Limitations:</b> 11 scenarios are a small set and the order is fixed, so replay value is limited. A natural improvement is to randomise the order and add more scenarios. Scores are not saved between visits.</div>
+
+    <div class="tags"><span>JavaScript</span><span>HTML/CSS</span><span>Tailwind CSS</span><span>DOM events</span><span>Drag and drop</span><span>Security awareness</span></div>
+    <div class="links"><a href="https://shxngeeth.github.io/Final-Phishing-Challenge/" target="_blank" rel="noopener">Play the game &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ============ PYTHON ============ -->
+<section id="python">
+  <h2>7. Python fundamentals: five command-line programs</h2>
+  <div class="card">
+    <p>These small programs show the building blocks I use in larger projects: functions, input validation, loops, error handling, data structures and plotting.</p>
+
+    <h3>Calculator</h3>
+    <p>Add, subtract, multiply and divide. One function per operation, a guard against <b>division by zero</b>, and <code>try/except ValueError</code> so typing letters does not crash it. It loops until the user chooses to stop.</p>
+
+    <h3>Contact book (full CRUD)</h3>
+    <p>A list of dictionaries storing first name, last name, phone, email and address. It supports <b>create, read, update and delete</b>, plus view-all, through a numbered menu. Each action is a separate function, and delete and update stop as soon as the contact is found.</p>
+
+    <h3>Temperature converter</h3>
+    <p>Six conversions between Celsius, Fahrenheit and Kelvin, with the menu validated before any temperature is requested, and non-numeric input handled with <code>try/except</code>.</p>
+
+    <h3>Bank account simulator</h3>
+    <p>Show balance, deposit and withdraw. It rejects negative amounts and refuses withdrawals above the balance, and the logic sits in small functions with a <code>main()</code> entry point.</p>
+
+    <h3>Data visualisation with matplotlib</h3>
+    <p>A pie chart and a bar chart of programming language popularity side by side. The pie highlights one slice with an <code>explode</code> offset and shows percentages to two decimals, and the bar chart has labelled axes and a title.</p>
+
+    <div class="tags"><span>Python</span><span>Functions</span><span>Input validation</span><span>Exception handling</span><span>Dictionaries and lists</span><span>matplotlib</span></div>
+  </div>
+</section>
+
+<!-- ============ CLOUD ============ -->
+<section id="azure">
+  <h2>Cloud experience</h2>
+  <div class="card">
+    <p>My Azure work is shown in project 4: <b>Azure Data Factory</b> incremental loads into <b>ADLS Gen2</b>, then <b>Databricks</b> with <b>PySpark</b> and <b>Delta Lake</b>, using <code>MERGE</code> for Type 2 history and <b>Unity Catalog</b> for governance, in a medallion layout.</p>
+    <p>I am currently learning AWS, Snowflake and CI/CD, and I list them as learning, not as skills I already have.</p>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="card skills">
+    <div><b>Languages</b>SQL, T-SQL, Python, PySpark, JavaScript (basic)</div>
+    <div><b>Data engineering</b>dbt, Apache Airflow, Databricks, Delta Lake, Azure Data Factory, ADLS Gen2</div>
+    <div><b>Databases</b>SQL Server, PostgreSQL, MySQL</div>
+    <div><b>Practices</b>Medallion architecture, star schema, SCD Type 2, incremental loading, data quality testing</div>
+    <div><b>Tools</b>Docker, Git and GitHub, Power BI, Claude Code (daily), matplotlib</div>
+    <div class="learning"><b>Currently learning</b>AWS, Snowflake, CI/CD</div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <h2>About me</h2>
+  <div class="card">
+    <p>I am a final-year BSc Computing Science student at Coventry University London, graduating in February 2027 and on track for a First. I scored 85% in Big Data and 89% in first-year Python.</p>
+    <p>I work part-time while I study, which has taught me reliability, time management and how to work with customers. I am looking for a graduate data engineering or analytics role in the UK from 2027.</p>
+    <p>The best way to reach me is through <a href="https://www.linkedin.com/in/shangeeth-vanniyasingam-773029284/" target="_blank" rel="noopener">LinkedIn</a>, and all my code is on <a href="https://github.com/shxngeeth" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Shangeeth Vanniyasingam &middot; <a href="https://github.com/shxngeeth" target="_blank" rel="noopener">github.com/shxngeeth</a> &middot; <a href="#top">Back to top</a></div>
+</footer>
+
+</body>
+</html>
