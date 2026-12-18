@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shangeeth Vanniyasingam | Data Engineer</title>
+<meta name="description" content="Final-year BSc Computing Science student building data pipelines with dbt, Airflow, Databricks and SQL. Based in Kingston upon Thames, UK.">
+<style>
+  :root{--navy:#14213d;--accent:#2563eb;--bg:#f7f8fa;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Calibri,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header.hero{background:var(--navy);color:#fff;padding:64px 0 56px}
+  header.hero h1{margin:0 0 6px;font-size:2.4rem;letter-spacing:-.02em}
+  header.hero .role{font-size:1.2rem;color:#c7d2fe;margin:0 0 18px}
+  header.hero p{max-width:640px;margin:0 0 24px;color:#e5e7eb}
+  .hero-in{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .hero-in img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #c7d2fe;flex:none}
+  .btns a{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:8px;font-weight:600}
+  .btn1{background:#fff;color:var(--navy)}
+  .btn2{border:1px solid #93a3d4;color:#fff}
+  section{padding:44px 0 8px}
+  h2{font-size:1.4rem;color:var(--navy);margin:0 0 18px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0 0 12px;font-size:.95rem}
+  .card.feature{grid-column:1/-1;border-left:5px solid var(--accent)}
+  .tags span{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:.78rem;margin:0 6px 6px 0}
+  ul{margin:0 0 12px;padding-left:20px;font-size:.95rem}
+  .skills div{margin-bottom:10px;font-size:.95rem}
+  .skills b{display:inline-block;min-width:150px;color:var(--navy)}
+  .learning{color:var(--muted)}
+  footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  @media(max-width:560px){header.hero h1{font-size:1.9rem}.skills b{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <img src="photo.jpg" alt="Photo of Shangeeth Vanniyasingam" onerror="this.style.display='none'">
+    <div>
+    <h1>Shangeeth Vanniyasingam</h1>
+    <p class="role">Aspiring Data Engineer &middot; Kingston upon Thames, UK</p>
+    <p>Final-year BSc Computing Science student at Coventry University London (graduating February 2027). I build tested, orchestrated data pipelines and I write honestly about what worked and what didn't.</p>
+    <div class="btns">
+      <a class="btn1" href="https://github.com/shxngeeth" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn2" href="https://www.linkedin.com/in/shangeeth-vanniyasingam-773029284/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <div class="card feature">
+      <h3><a href="https://github.com/shxngeeth/Airflow_dbt_project" target="_blank" rel="noopener">Retail Data Platform: Databricks, dbt and Airflow</a></h3>
+      <p>Final-year project. Data moves from PostgreSQL (Neon) into Databricks bronze, silver and gold layers, is modelled with dbt, and is orchestrated by Apache Airflow running in Docker.</p>
+      <ul>
+        <li>dbt incremental models using a watermark, a star schema and SCD2 snapshots.</li>
+        <li>Data tests: not-null, unique, source freshness and row-count reconciliation.</li>
+        <li>10-task Airflow DAG where a failing test stops the gold layer from building.</li>
+        <li>Security and governance mapping to NIST CSF 2.0, OWASP and UK GDPR.</li>
+        <li><b>Lesson learned:</b> GitHub push protection blocked a hard-coded Databricks token. I moved credentials to environment variables and revoked the token.</li>
+        <li><b>Known limitation:</b> the AWS S3 role is not yet validated end to end.</li>
+      </ul>
+      <div class="tags"><span>dbt</span><span>Airflow</span><span>Docker</span><span>Databricks</span><span>PySpark</span><span>Delta Lake</span><span>PostgreSQL</span></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/shxngeeth/SQL-DataWarehouse-Project" target="_blank" rel="noopener">SQL Data Warehouse</a></h3>
+      <p>A T-SQL data warehouse on SQL Server, with layered transformations from raw source data to analytics-ready tables.</p>
+      <div class="tags"><span>SQL Server</span><span>T-SQL</span><span>ETL</span></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/shxngeeth/spotify-churn-analytics" target="_blank" rel="noopener">Spotify Churn Analytics</a></h3>
+      <p>A churn prediction model with a Power BI report. The model scored an AUC of 0.45, which is no better than chance, and I report that openly instead of hiding it.</p>
+      <div class="tags"><span>Python</span><span>Machine learning</span><span>Power BI</span></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/shxngeeth/bookstore-recommendation-engine" target="_blank" rel="noopener">Bookstore Recommendation Engine</a></h3>
+      <p>A recommendation engine for a bookstore dataset, built in Python.</p>
+      <div class="tags"><span>Python</span><span>Recommenders</span></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/shxngeeth/pizza_project" target="_blank" rel="noopener">Pizza Sales Analysis</a></h3>
+      <p>SQL and reporting analysis of pizza sales data.</p>
+      <div class="tags"><span>SQL</span><span>Analysis</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="azure">
+  <h2>Cloud work</h2>
+  <div class="card">
+    <p>Azure data pipelines: Azure Data Factory incremental loads into ADLS Gen2, then Databricks with PySpark and Delta Lake (MERGE and SCD2) in a medallion layout.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="card skills">
+    <div><b>Languages</b>SQL, T-SQL, Python, PySpark</div>
+    <div><b>Data engineering</b>dbt, Apache Airflow, Databricks, Delta Lake, Azure Data Factory, ADLS Gen2</div>
+    <div><b>Tools</b>Docker, Git and GitHub, Power BI, Claude Code (daily)</div>
+    <div class="learning"><b>Currently learning</b>AWS, Snowflake, CI/CD</div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="card">
+    <p>I am on track for a First, with 85% in Big Data and 89% in first-year Python. I work part-time while I study, which has taught me reliability and good time management. I am looking for a graduate data engineering or analytics role in the UK from 2027.</p>
+    <p>The best way to reach me is through <a href="https://www.linkedin.com/in/shangeeth-vanniyasingam-773029284/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Shangeeth Vanniyasingam &middot; <a href="https://github.com/shxngeeth" target="_blank" rel="noopener">github.com/shxngeeth</a></div>
+</footer>
+
+</body>
+</html>
